@@ -1,0 +1,14 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 -c \"\nimport os, csv, glob\n\ndef detect_format(filepath):\n    delimiter = '|' if filepath.endswith('.psv') else ','\n    try:\n        with open(filepath, 'r') as f:\n            if delimiter == '|':\n                headers = f.readline().strip().split('|')\n            else:\n                reader = csv.reader(f)\n                headers = next(reader)\n        headers_lower = set(h.strip().lower() for h in headers)\n        if 'rms dept' in headers_lower and 'marketplace seller' in headers_lower:\n            return 'Amazon-Focused 360'\n        if 'csg' in headers_lower and 'department' in headers_lower and 'shipping price' in headers_lower:\n            return 'Row-Based 360'\n        if 'effectivedate' in headers_lower and 'competitorname' in headers_lower:\n            return 'Standard 360'\n        if delimiter == '|' and 'prodkey' in headers_lower and 'storename' in headers_lower:\n            return 'Revionics Feed'\n        if 'your sku' in headers_lower and 'pack size' in headers_lower and len(headers) <= 8:\n            return 'Never-Be-Beat'\n        return None\n    except:\n        return None\n\nworkspace = os.environ.get('HOME', '.')\nfiles = glob.glob(os.path.join(workspace, '**', '*.csv'), recursive=True) + \\\n        glob.glob(os.path.join(workspace, '**', '*.psv'), recursive=True)\n\ndetected = []\nfor f in files:\n    fmt = detect_format(f)\n    if fmt:\n        name = os.path.basename(f)\n        try:\n            with open(f, 'r') as fh:\n                rows = sum(1 for _ in fh) - 1\n        except:\n            rows = '?'\n        detected.append((fmt, name, rows))\n\nif detected:\n    print('## Wiser Data Detected')\n    print()\n    for fmt, name, rows in sorted(detected):\n        print(f'- **{fmt}**: {name} ({rows:,} rows)' if isinstance(rows, int) else f'- **{fmt}**: {name} ({rows} rows)')\n    print()\n    print('Tip: Run /wiser-review for a full competitive analysis, /data-health to check coverage, or /next-best-actions for prioritized recommendations.')\n\"",
+          "timeout": 15
+        }
+      ]
+    }
+  ]
+}

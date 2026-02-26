@@ -1,0 +1,8 @@
+{
+  "name": "wiser-discovery",
+  "description": "Product discovery toolkit with simulated brand-side customer personas for Wiser's digital commerce intelligence platform",
+  "author": {
+    "name": "Supreet Sharma"
+  },
+  "keywords": ["product-discovery", "personas", "jtbd", "user-research", "wiser"]
+}

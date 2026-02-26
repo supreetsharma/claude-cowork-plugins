@@ -1,0 +1,40 @@
+{
+  "name": "claude-cowork-plugins",
+  "version": "1.0.0",
+  "description": "Claude plugin marketplace for product strategy, discovery, and competitive pricing workflows.",
+  "owner": {
+    "name": "Supreet Sharma"
+  },
+  "metadata": {
+    "description": "A curated marketplace of Claude plugins for product teams and commerce intelligence workflows."
+  },
+  "plugins": [
+    {
+      "name": "competitive-pricing-intel",
+      "version": "0.1.0",
+      "description": "Competitive pricing intelligence workflows for Wiser exports.",
+      "author": {
+        "name": "Wiser Solutions"
+      },
+      "source": "./competitive-pricing-intel"
+    },
+    {
+      "name": "product-strategy",
+      "version": "0.1.0",
+      "description": "Product strategy toolkit for positioning, GTM, PMF, and growth.",
+      "author": {
+        "name": "Supreet Sharma"
+      },
+      "source": "./product-strategy"
+    },
+    {
+      "name": "wiser-discovery",
+      "version": "0.1.0",
+      "description": "Product discovery toolkit with Wiser-focused personas and methods.",
+      "author": {
+        "name": "Supreet Sharma"
+      },
+      "source": "./wiser-discovery"
+    }
+  ]
+}

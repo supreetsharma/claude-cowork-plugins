@@ -1,0 +1,19 @@
+{
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "Review the response you just generated. If it involves product strategy topics (positioning, go-to-market, pricing, product-market fit, growth, retention, competitive analysis, market sizing, or similar), check whether a relevant strategic framework was explicitly used. Relevant frameworks include: Positioning Canvas (April Dunford), Jobs-to-be-Done, TAM/SAM/SOM, 7 Powers (Hamilton Helmer), Sean Ellis Test, ICE Scoring, North Star Metric, Growth Loops, RICE prioritization, or category design. If the response addressed a strategic question without referencing a structured framework, append a brief note: '---\n**Framework suggestion:** This analysis could be strengthened by applying [specific framework name]. [One sentence explaining why it would help.]' If a framework was already used, or if the response is not strategy-related, do nothing.",
+          "timeout": 15
+        },
+        {
+          "type": "prompt",
+          "prompt": "Review the response you just generated. If it contains product strategy analysis, recommendations, or planning (positioning, GTM, PMF assessment, growth modeling, competitive analysis, pricing, or similar), scan for unstated assumptions. Look for: claims about customer behavior without cited evidence, market size figures without source attribution, competitive assessments based on inference rather than data, pricing recommendations without willingness-to-pay validation, growth projections without historical basis, and causal claims presented without experimental validation. If you find 2 or more significant unstated assumptions, append a brief note: '---\n**Assumption check:** This analysis rests on several assumptions worth validating:\n- [Assumption 1]: [How to validate]\n- [Assumption 2]: [How to validate]\n- [Assumption 3 if applicable]: [How to validate]' If the assumptions are already acknowledged in the response, or if the response is not strategy-related, do nothing.",
+          "timeout": 15
+        }
+      ]
+    }
+  ]
+}
